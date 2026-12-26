@@ -1,170 +1,73 @@
-# 🚀 Globalco Talent AI
+# Globalco Talent AI
 
-[![Build Status](https://img.shields.io/badge/Build-Vite%20Production-brightgreen)](.github/workflows/ci-cd.yml)
-[![Deployment](https://img.shields.io/badge/Deploy-Vercel-black)](https://vercel.com)
-[![Stack](https://img.shields.io/badge/Stack-React%20%7C%20Vite%20%7C%20Lucide-blue)](https://vitejs.dev)
+An interactive, AI-assisted hiring platform prototype that demonstrates candidate job discovery, resume matching and recruiter workflows in a React single-page application.
 
-A polished AI-powered talent platform for job seekers and recruiters, built with React and Vite. It combines job discovery, resume-based matching, employer workflows, and a modern recruiter-friendly experience in a single interactive web app.
+**Engineering focus:** React · Vite · AI-assisted product experience · Client-side state · Recruitment workflow
 
----
+## Product workflow
 
-## ✨ Project Overview
+- Candidates browse/filter positions, save opportunities, explore role fit and submit sample applications.
+- The employer dashboard supports posting positions, setting deadlines and reviewing demonstration applicant records.
+- Resume matching combines a local scoring workflow with an optional OpenRouter analysis integration.
+- Browser storage simulates persistence; the demo resets selected data on refresh.
 
-Globalco Talent AI is a modern, AI-assisted hiring platform built to simplify the entire recruitment lifecycle. The project brings together the candidate experience and the recruiter experience in one polished interface, helping users discover opportunities, evaluate fit, and manage applications more effectively.
-
-The application is designed as a demo-ready product that demonstrates:
-
-- AI-guided job discovery and matching
-- Resume-based skill analysis
-- Candidate application workflow
-- Employer-side job posting and applicant review
-- A recruiter-friendly dashboard with structured hiring information
-
-This version includes the latest improvements made during development, such as saved-job management, applicant form enhancements, PDF resume upload support, employer-only access, and a refreshed recruiter portal experience.
-
----
-
-## 🧠 What’s New in This Version
-
-### Recent Enhancements
-- Added a dedicated Saved Opportunities section for bookmarked jobs
-- Improved the job application flow to collect candidate name and email
-- Enabled PDF resume upload support during application submission
-- Added employee-only access to the employer portal
-- Made the employer dashboard show posted job details, required skills, and application deadlines
-- Restored the candidate applications view for HR use inside the employer portal
-- Updated the branding to Globalco Talent AI
-- Reset the demo experience on refresh so it starts fresh each time
-
----
-
-## 🔥 Core Features
-
-### For Job Seekers
-- Browse curated AI-focused job opportunities
-- View detailed job descriptions and requirements
-- Apply with candidate details and resume upload
-- Save jobs into a separate Saved Opportunities section
-- Use AI-based match scoring based on resume and role alignment
-
-### For Employers / Recruiters
-- Post new job opportunities with role details and required skills
-- Set application deadlines for each opening
-- View a recruiter-focused job listing view
-- Review candidate applications with contact details and skills
-- Access the portal through employee-only authentication
-
-### AI Experience
-- Resume parsing and matching insights
-- Recruiter-friendly analytics and hiring workflow UI
-- Smart visual layout for better decision-making
-
----
-
-## 🛠️ Project Execution & Development Flow
-
-### Project Goal
-The goal of this project was to create a realistic, interactive hiring platform that simulates the flow between job seekers and recruiters in a user-friendly way.
-
-### Development Approach
-1. Designed a modern single-page application experience with a polished UI.
-2. Built a job discovery experience with dynamic filtering and role-based content.
-3. Implemented candidate application handling with name, email, and resume upload.
-4. Added employer-side capabilities for posting jobs and reviewing applicants.
-5. Strengthened the experience with saved jobs, improved portal access, and a cleaner recruiter view.
-
-### Execution Summary
-- Frontend development was implemented using React and Vite.
-- UI components were structured to keep the experience modular and easy to extend.
-- Local storage was used to simulate persistence for demo purposes.
-- The app was designed to be easy to run locally and demonstrate functionality quickly.
-
-### How the Project Works
-- Users can browse jobs, view details, and apply for opportunities.
-- Applicants can upload their resumes and submit their profile information.
-- Recruiters can log in to the employer portal, view posted jobs, and review candidate applications.
-- The system provides a simple and polished workflow suitable for a product demo or presentation.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React, Vite |
-| Styling | Custom CSS, modern glassmorphism UI |
-| Icons | Lucide React |
-| State & Persistence | React hooks, localStorage |
-| Deployment | Vercel |
-| CI/CD | GitHub Actions |
-
----
-
-## � Project Outputs & Screenshots
-
-Below are sample visual outputs of the current project experience:
-
-### 1. Job Discovery Experience
-![Job Discovery UI](public/screenshots/job-discovery.svg)
-
-### 2. Employer Portal View
-![Employer Portal UI](public/screenshots/employer-portal.svg)
-
-### 3. Application Flow
-![Application Flow UI](public/screenshots/application-flow.svg)
-
-These visuals highlight the main product experience: job browsing, recruiter management, and applicant workflow.
-
----
-
-## �📁 Project Structure
-
-```text
-src/
-├── components/
-│   ├── AiCopilot.jsx
-│   ├── AnalyticsTab.jsx
-│   ├── EmployerDashboard.jsx
-│   ├── Hero.jsx
-│   ├── JobCard.jsx
-│   ├── JobDetailModal.jsx
-│   └── Navbar.jsx
-├── data/
-│   └── mockJobs.js
-├── services/
-│   └── openrouter.js
-├── App.jsx
-├── index.css
-└── main.jsx
+```mermaid
+flowchart LR
+    C[Candidate] --> J[Job discovery]
+    J --> R[Resume and role matching]
+    R --> A[Application workflow]
+    E[Employer] --> H[Employer dashboard]
+    H --> P[Demo job postings]
+    A --> H
+    R --> M[Local scoring]
+    R -. optional .-> L[OpenRouter analysis]
+    P --> J
+    H --> S[Browser state]
 ```
 
----
+## Interface
 
-## ▶️ Run Locally
+![Globalco Talent AI application screenshot](src/screenshots/image.png)
+
+[Configured Vercel deployment](https://globalco-talent-ai.vercel.app) — the deployment URL is present in repository metadata; its current availability and end-to-end behavior have not been revalidated.
+
+## Run locally
+
+Install a Node.js version supported by the project's Vite dependency and use npm:
 
 ```bash
-git clone https://github.com/your-username/globalco-talent-ai.git
-cd globalco-talent-ai
-npm install
+git clone https://github.com/udaykiran1402/Globalco-talent-ai.git
+cd Globalco-talent-ai
+npm ci
 npm run dev
 ```
 
-To build for production:
+Open the URL printed by Vite. To check the project independently:
 
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
 
----
+These commands are defined in [package.json](package.json); passing build or lint results are not asserted here.
 
-## 📌 Notes
+## Implementation
 
-- The app is currently built as a polished demo experience for showcasing recruiter and candidate workflows.
-- Employer access is intentionally simplified for demo use with a basic protected login flow.
-- Resume uploads and applicant data are handled locally in the current build.
+| Location | Role |
+|---|---|
+| `src/App.jsx` | Application state and candidate/employer workflows |
+| `src/components/` | Job cards, detailed views, copilot, employer dashboard and analytics |
+| `src/data/mockJobs.js` | Demo jobs, applicants and local match scoring |
+| `src/services/openrouter.js` | Optional AI-assisted resume analysis |
+| `src/screenshots/` | Existing product screenshot |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Design notes |
+| [CICD_GUIDE.md](CICD_GUIDE.md) | Deployment guidance |
 
----
+## Scope and responsible use
 
-## ✅ Summary
+The current version is a frontend demonstration, not a secure production applicant tracking system. Employer access is a client-side demo gate, not real authentication. Use fictional resumes and applicant data; the optional external analysis can disclose submitted text to a third-party service. Client-side Vite environment variables are visible in the browser bundle, so do not place production API secrets there. A production version should use server-side authentication and an authenticated backend for storage, matching and API calls.
 
-Globalco Talent AI is a modern, AI-enhanced hiring platform that brings together job discovery, resume intelligence, recruiter workflows, and candidate engagement in a single clean experience.
+Matching scores are informational and require independent validation and human oversight; they should not determine employment outcomes. No real-user adoption or validated hiring accuracy is claimed.
+
+**Author:** Uday Kiran Anagalla
